@@ -1,49 +1,101 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>V6 | Official</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUNEXAFK | V6</title>
 <style>
-*{box-sizing:border-box}
+*{margin:0;padding:0;box-sizing:border-box}
 body{
- margin:0;background:#050914;color:white;
- font-family:Arial,sans-serif;text-align:center;
+ background:#050811;color:#eafaff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ background-image:radial-gradient(circle at 50% 0%,#12334b 0%,#050811 55%);
 }
-header{padding:25px;border-bottom:1px solid #123849}
-.logo{font-size:65px;font-weight:900;color:#00eaff;
- text-shadow:0 0 25px #00bfff}
-nav{padding:15px;color:#8caab8}
-.hero{padding:75px 15px}
-h1{font-size:36px}
-p{color:#9bb4c5;line-height:1.7}
+header{
+ padding:25px 8%;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #15364a;
+}
+.logo{font-size:25px;font-weight:900;color:#00e5ff;letter-spacing:3px}
+nav a{color:#b8dce8;text-decoration:none;margin-left:18px;font-size:13px}
+main{max-width:950px;margin:auto;padding:70px 20px}
+.hero{text-align:center;padding:45px 10px}
+.avatar{
+ width:100px;height:100px;margin:0 auto 22px;
+ border:2px solid #00e5ff;border-radius:50%;
+ display:grid;place-items:center;font-size:35px;font-weight:900;
+ color:#00e5ff;box-shadow:0 0 30px #00bfff55;
+}
+h1{font-size:clamp(38px,9vw,65px);letter-spacing:5px}
+h1 span{color:#00e5ff}
+.subtitle{color:#8daeba;margin-top:15px;letter-spacing:2px}
+.status{margin-top:22px;color:#55ff9c;font-size:13px}
+.status i{display:inline-block;width:8px;height:8px;background:#55ff9c;border-radius:50%;margin-right:7px}
+.section-title{text-align:center;margin:55px 0 25px;color:#00e5ff;letter-spacing:3px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
 .card{
- max-width:500px;margin:25px auto;padding:30px;
- background:#0c1929;border:1px solid #00bcd4;
- border-radius:18px;box-shadow:0 0 25px #003b55;
+ display:block;text-decoration:none;color:white;text-align:center;
+ padding:25px 12px;border:1px solid #17465b;border-radius:13px;
+ background:#0b1724;transition:.2s;
 }
-button{
- padding:14px 25px;background:#00d9ef;
- border:0;border-radius:9px;font-weight:bold;
+.card:hover{border-color:#00e5ff;transform:translateY(-5px);box-shadow:0 0 20px #00cfff33}
+.card strong{display:block;font-size:16px;margin-bottom:9px}
+.card small{color:#83a9b8}
+.about{
+ margin-top:20px;padding:28px;border:1px solid #17465b;
+ border-radius:13px;background:#0b1724;text-align:center;
+ color:#9bbac7;line-height:1.8
 }
-footer{padding:30px;color:#66808e}
+footer{text-align:center;padding:35px 15px;color:#557887;font-size:12px}
+footer span{color:#00e5ff}
+@media(max-width:550px){header{padding:20px;flex-direction:column;gap:15px}nav a{margin:0 7px}main{padding-top:35px}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">V6</div>
-<nav>HOME　|　ABOUT　|　SERVER</nav>
+ <div class="logo">LUNEXAFK</div>
+ <nav>
+  <a href="#home">Ana Sayfa</a>
+  <a href="#social">Sosyal</a>
+  <a href="#about">Hakkımda</a>
+ </nav>
 </header>
-<section class="hero">
-<h1>WELCOME TO V6</h1>
-<p>Next Generation Web Experience</p>
-<div class="card">
-<h2>V6 WEB SERVER</h2>
-<p>Official V6 Platform</p>
-<p style="color:#00ff9d">● SYSTEM ONLINE</p>
-<button onclick="alert('V6 SYSTEM ACTIVE')">ENTER V6</button>
-</div>
-</section>
-<footer>V6 OFFICIAL © 2026</footer>
+
+<main>
+ <section class="hero" id="home">
+  <div class="avatar">LX</div>
+  <h1>LUNEX<span>AFK</span></h1>
+  <p class="subtitle">WELCOME TO MY DIGITAL WORLD</p>
+  <p class="status"><i></i>ONLINE</p>
+ </section>
+
+ <h2 class="section-title" id="social">SOSYAL MEDYA</h2>
+ <section class="cards">
+  <a class="card" href="https://www.instagram.com/redclass_1?dmpr=dzU2aHN2d3l5NWty" target="_blank">
+   <strong>Instagram</strong><small>Profilimi ziyaret et</small>
+  </a>
+  <a class="card" href="https://www.tiktok.com/@lunexafk" target="_blank">
+   <strong>TikTok</strong><small>Videolarımı keşfet</small>
+  </a>
+  <a class="card" href="https://discord.gg/4zQMUtvz5" target="_blank">
+   <strong>Discord</strong><small>Sunucuma katıl</small>
+  </a>
+  <a class="card" href="https://open.spotify.com/user/31cx3tjfhtliag56wyldqmlzmapa?si=sMS3PvKbRVuIPBW1Bg8WNw&utm_source=copy-link&sci=spotify%3Acard-config%3A6EKOdrV30tc6RQCAyxqlyQ" target="_blank">
+   <strong>Spotify</strong><small>Müziklerim</small>
+  </a>
+  <a class="card" href="https://youtube.com/@lunexafk?si=NTzzMUt8sdh9Ti3N" target="_blank">
+   <strong>YouTube</strong><small>Kanalımı ziyaret et</small>
+  </a>
+ </section>
+
+ <h2 class="section-title" id="about">HAKKIMDA</h2>
+ <section class="about">
+  Ben LUNEXAFK. Dijital dünyama hoş geldin.
+  Sosyal medya hesaplarıma yukarıdaki bağlantılardan ulaşabilirsin.
+ </section>
+</main>
+
+<footer>© 2026 <span>LUNEXAFK</span> · V6 DIGITAL WORLD</footer>
 </body>
 </html>
