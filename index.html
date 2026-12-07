@@ -4,150 +4,279 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LUNEXAFK V20</title>
+<meta name="theme-color" content="#080808">
+<title>LUNEXAFK V26</title>
 <style>
+:root{--red:#ff173d;--bg:#080808;--panel:#111;--text:#f5f5f5;--muted:#999}
 *{box-sizing:border-box}
-body{margin:0;background:#070707;color:#eee;font-family:Arial,sans-serif}
-header{text-align:center;padding:30px 10px;background:#120606;border-bottom:1px solid #e22}
-.logo{font-size:42px;font-weight:900;letter-spacing:5px;color:#f22;text-shadow:0 0 18px red}
-header p{color:#888;letter-spacing:4px;font-size:11px}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:15px}
-a{color:white;text-decoration:none}
-nav a,.social a{background:#190909;border:1px solid #682020;padding:11px;border-radius:7px;font-size:12px}
-main{max-width:850px;margin:auto;padding:12px}
-.panel{background:#100c0c;border:1px solid #501919;border-radius:12px;padding:20px;margin:15px 0;box-shadow:0 0 15px #ff000010}
-h2{color:#ff3030;font-size:17px;letter-spacing:2px}
-.hero{text-align:center;padding:35px 12px}
-.hero h1{font-size:32px}
-.red{color:#f22}
-.clock{font-size:30px;color:#00ff91}
-.note{font-size:12px;color:#999;line-height:1.7}
-.status{color:#00ff91;font-size:11px;letter-spacing:3px}
-input,textarea{width:100%;padding:13px;margin:7px 0;background:#050505;color:white;border:1px solid #652020;border-radius:7px}
-textarea{height:110px}
-button{width:100%;padding:13px;background:#8c1010;color:white;border:1px solid red;border-radius:7px;font-weight:bold;margin-top:8px}
-button:hover{background:#b21b1b}
-.terminal{background:#020805;color:#00ff91;border:1px solid #17613c;padding:15px;border-radius:8px;font:13px/1.8 monospace}
-.social{display:flex;gap:10px;flex-wrap:wrap}
-.social a{flex:1;text-align:center;min-width:100px}
-.hidden{display:none}
-footer{text-align:center;padding:25px;color:#666;font-size:11px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+#intro{position:fixed;inset:0;z-index:10;background:#020403;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#rain{position:absolute;inset:0;width:100%;height:100%;opacity:.75}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(transparent 0px,transparent 3px,#ff183808 4px);pointer-events:none}
+.introbox{position:relative;text-align:center;width:min(90%,600px);padding:30px}
+.glitch{font-size:clamp(36px,10vw,76px);font-weight:1000;color:#ff1838;text-shadow:0 0 12px #ff173d,0 0 35px #ff173d;letter-spacing:5px;animation:flicker 2s infinite}
+@keyframes flicker{0%,94%,100%{opacity:1}95%{opacity:.55}97%{opacity:.8}}
+.terminal{color:#36ff91;font-family:monospace;font-size:13px;line-height:2;text-align:left;margin:25px auto;max-width:440px;min-height:100px}
+.cursor{animation:blink .7s infinite}
+@keyframes blink{50%{opacity:0}}
+.enter{padding:16px 32px;background:transparent;color:#ff2445;border:1px solid #ff2445;letter-spacing:3px;font-weight:bold;box-shadow:0 0 20px #ff173d55;border-radius:8px}
+.enter:hover{background:#ff173d;color:white;box-shadow:0 0 35px #ff173d}
+#app{display:none;min-height:100vh}
+header{height:72px;border-bottom:1px solid #252525;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;background:#090909ed;backdrop-filter:blur(12px);z-index:3}
+.brand{font-weight:1000;font-size:23px;letter-spacing:2px;color:var(--red)}
+.brand small{display:block;font-size:9px;color:#888;letter-spacing:4px;margin-top:3px}
+.headright{display:flex;align-items:center;gap:12px;color:#aaa;font-size:12px}
+.wrap{width:min(1500px,94%);margin:auto;padding:30px 0 60px}
+.hero{border:1px solid #40202a;border-radius:20px;padding:32px;background:radial-gradient(ellipse at 90% 10%,#54132266,transparent 55%),linear-gradient(120deg,#18090e,#101010);margin-bottom:25px}
+.hero h1{font-size:clamp(25px,5vw,42px);margin:0 0 10px}
+.hero h1 span{color:var(--red)}
+.hero p{color:#aaa;line-height:1.6;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.stat{background:#ffffff08;border:1px solid #ffffff12;border-radius:12px;padding:15px}
+.stat b{display:block;font-size:21px;color:var(--red)}
+.stat small{color:#888}
+.toolshead{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:30px 0 17px}
+.toolshead h2{font-size:21px;margin:0}
+#search{background:#151515;border:1px solid #333;color:white;padding:12px 15px;border-radius:10px;width:min(300px,55%)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.card{background:linear-gradient(145deg,#151515,#0e0e0e);border:1px solid #292929;border-radius:16px;padding:20px;min-height:145px;text-align:left;color:white;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 8px 30px #ff173d18}
+.ico{font-size:28px;margin-bottom:13px}
+.card b{display:block;font-size:15px;margin-bottom:7px}
+.card small{color:#888;line-height:1.5}
+footer{text-align:center;color:#666;padding:25px;border-top:1px solid #222;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modalbox{background:#131313;border:1px solid #49202b;border-radius:18px;width:min(600px,100%);max-height:85vh;overflow:auto;padding:22px}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modalhead h2{font-size:20px;margin:0;color:var(--red)}
+.close{border:0;background:#292929;color:white;border-radius:8px;padding:9px 13px}
+.toolarea input,.toolarea textarea,.toolarea select{width:100%;background:#080808;border:1px solid #383838;border-radius:9px;padding:13px;color:white;margin:7px 0}
+.toolarea textarea{min-height:140px;resize:vertical}
+.action{background:var(--red);border:0;color:white;border-radius:9px;padding:12px 17px;margin:7px 4px 7px 0}
+.result{background:#080808;border:1px solid #333;border-radius:9px;padding:14px;margin-top:12px;overflow-wrap:anywhere;white-space:pre-wrap;color:#ddd}
+.note{font-size:12px;color:#888;line-height:1.6}
+#qr{margin-top:15px;background:white;display:inline-block}
+@media(max-width:950px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){
+header{height:62px;padding:0 4%}
+.brand{font-size:19px}
+.wrap{width:92%;padding-top:17px}
+.hero{padding:22px}
+.stats{gap:7px}
+.stat{padding:10px}
+.stat b{font-size:17px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{padding:15px;min-height:135px}
+.card b{font-size:14px}
+.ico{font-size:25px}
+.toolshead{align-items:flex-start;flex-direction:column}
+#search{width:100%}
+}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+
+<div id="intro">
+<canvas id="rain"></canvas><div class="scan"></div>
+<div class="introbox">
+<div style="color:#42ff99;font:12px monospace;letter-spacing:5px">INITIALIZING DIGITAL SYSTEM</div>
+<div class="glitch">LUNEXAFK</div>
+<div class="terminal" id="terminal"></div>
+<button class="enter" onclick="enterSite()">SİSTEME GİRİŞ →</button>
+<p style="font:10px monospace;color:#555;margin-top:25px">DIGITAL UNIVERSE // V26.0</p>
+</div>
+</div>
+
+<div id="app">
 <header>
-<div class="logo">LUNEXAFK</div>
-<p>V20 ULTIMATE DIGITAL CENTER</p>
+<div class="brand">LUNEXAFK<small>DIGITAL UNIVERSE V26</small></div>
+<div class="headright"><span>● SYSTEM ONLINE</span><span id="clock"></span></div>
 </header>
 
-<nav>
-<a href="#home">ANA SAYFA</a>
-<a href="#terminal">TERMİNAL</a>
-<a href="#message">MESAJ</a>
-<a href="#admin">ADMIN</a>
-<a href="#social">SOSYAL</a>
-</nav>
-
-<main>
-<section class="panel hero" id="home">
-<div class="status">● SYSTEM ONLINE</div>
-<h1>WELCOME TO <span class="red">LUNEXAFK</span></h1>
-<p class="note">PERSONAL DIGITAL CENTER</p>
-<div class="clock" id="clock">00:00:00</div>
-<p class="note" id="date"></p>
-</section>
-
-<section class="panel" id="terminal">
-<h2>◈ SYSTEM TERMINAL</h2>
-<div class="terminal" id="terminalText">
-LUNEXAFK SYSTEM READY<br>
-INTERFACE: ONLINE<br>
-WELCOME USER_
+<div class="wrap">
+<section class="hero">
+<div style="color:#ff526d;font-size:11px;letter-spacing:3px;margin-bottom:12px">WELCOME TO YOUR DIGITAL WORLD</div>
+<h1>Merhaba, <span>LUNEXAFK.</span></h1>
+<p>Dijital merkezine hoş geldin. Araçlarını keşfet, üret ve kendi alanını oluştur.</p>
+<div class="stats">
+<div class="stat"><b>25</b><small>Dijital araç</small></div>
+<div class="stat"><b>V26</b><small>Sürüm</small></div>
+<div class="stat"><b id="date">--</b><small>Bugünün tarihi</small></div>
 </div>
 </section>
 
-<section class="panel" id="message">
-<h2>◈ WHATSAPP MESSAGE</h2>
-<p class="note">Mesajını doğrudan WhatsApp üzerinden gönder.</p>
-<input id="visitorName" maxlength="40" placeholder="Adın">
-<textarea id="visitorMessage" maxlength="1000" placeholder="Mesajını yaz..."></textarea>
-<button onclick="sendMessage()">WHATSAPP'TAN GÖNDER</button>
-<p class="note">WhatsApp açılınca mesajı göndermek için Gönder'e bas.</p>
-</section>
-
-<section class="panel" id="admin">
-<h2>◈ ADMIN LOGIN</h2>
-<p class="note">Admin arayüzü demo sürümüdür. Gerçek güvenli giriş henüz bağlı değildir.</p>
-<input id="adminUser" placeholder="Admin kullanıcı adı">
-<input id="adminPass" type="password" placeholder="Admin şifresi">
-<button onclick="login()">GİRİŞ YAP</button>
-<p id="loginStatus" class="note"></p>
-</section>
-
-<section class="panel hidden" id="dashboard">
-<h2>◈ ADMIN DASHBOARD</h2>
-<p>Hoş geldin, LUNEXAFK.</p>
-<p class="note">Bu demo panelde gerçek ziyaretçi veya mesaj kayıtları tutulmaz.</p>
-<button onclick="logout()">ÇIKIŞ YAP</button>
-</section>
-
-<section class="panel" id="social">
-<h2>◈ SOCIAL MEDIA</h2>
-<div class="social">
-<a href="https://www.instagram.com/redclass_1?dmpr=dzU2aHN2d3l5NWty" target="_blank" rel="noopener">INSTAGRAM</a>
-<a href="https://www.tiktok.com/@lunexafk" target="_blank" rel="noopener">TIKTOK</a>
-<a href="https://discord.gg/4zQMUtvz5" target="_blank" rel="noopener">DISCORD</a>
-<a href="https://youtube.com/@lunexafk?si=NTzzMUt8sdh9Ti3N" target="_blank" rel="noopener">YOUTUBE</a>
-<a href="https://open.spotify.com/user/31cx3tjfhtliag56wyldqmlzmapa?si=sMS3PvKbRVuIPBW1Bg8WNw" target="_blank" rel="noopener">SPOTIFY</a>
+<div class="toolshead">
+<h2>✦ Dijital Araçlar</h2>
+<input id="search" placeholder="Araçlarda ara..." oninput="filterTools()">
 </div>
-</section>
-</main>
 
-<footer>© 2026 LUNEXAFK V20</footer>
+<div class="grid" id="grid">
+<button class="card" data-name="not defteri" onclick="openTool('notes')"><div class="ico">📝</div><b>Not Defteri</b><small>Notlarını kaydet ve düzenle.</small></button>
+<button class="card" data-name="görev listesi" onclick="openTool('tasks')"><div class="ico">☑️</div><b>Görev Listesi</b><small>Günlük işlerini takip et.</small></button>
+<button class="card" data-name="hesap makinesi" onclick="openTool('calc')"><div class="ico">🧮</div><b>Hesap Makinesi</b><small>Hızlı matematik işlemleri.</small></button>
+<button class="card" data-name="kronometre" onclick="openTool('stopwatch')"><div class="ico">⏱️</div><b>Kronometre</b><small>Süre ölçümü yap.</small></button>
+<button class="card" data-name="geri sayım" onclick="openTool('timer')"><div class="ico">⌛</div><b>Geri Sayım</b><small>Kendine zamanlayıcı kur.</small></button>
+<button class="card" data-name="renk seçici" onclick="openTool('color')"><div class="ico">🎨</div><b>Renk Seçici</b><small>Renkleri keşfet ve kodlarını al.</small></button>
+<button class="card" data-name="qr kod" onclick="openTool('qr')"><div class="ico">▦</div><b>QR Oluşturucu</b><small>Metin veya bağlantı için QR.</small></button>
+<button class="card" data-name="kelime sayacı" onclick="openTool('words')"><div class="ico">🔤</div><b>Kelime Sayacı</b><small>Kelime ve karakter hesapla.</small></button>
+<button class="card" data-name="metin dönüştürücü" onclick="openTool('case')"><div class="ico">🔠</div><b>Metin Dönüştürücü</b><small>Büyük ve küçük harf araçları.</small></button>
+<button class="card" data-name="json biçimlendirici" onclick="openTool('json')"><div class="ico">{ }</div><b>JSON Biçimlendirici</b><small>JSON metnini düzenle.</small></button>
+<button class="card" data-name="kod editörü" onclick="openTool('code')"><div class="ico">💻</div><b>Kod Alanı</b><small>Metin ve kod taslakları oluştur.</small></button>
+<button class="card" data-name="rastgele fikir" onclick="openTool('idea')"><div class="ico">💡</div><b>Fikir Üretici</b><small>Yeni fikirler keşfet.</small></button>
+<button class="card" data-name="takvim" onclick="openTool('calendar')"><div class="ico">📅</div><b>Takvim</b><small>Bugünün tarihini görüntüle.</small></button>
+<button class="card" data-name="dünya saati" onclick="openTool('world')"><div class="ico">🌍</div><b>Dünya Saatleri</b><small>Şehirlerin yerel saatleri.</small></button>
+<button class="card" data-name="bağlantı merkezi" onclick="openTool('links')"><div class="ico">🔗</div><b>Bağlantı Merkezi</b><small>Sosyal hesaplarına hızlı erişim.</small></button>
+<button class="card" data-name="şifreli not" onclick="openTool('private')"><div class="ico">🔒</div><b>Özel Not Alanı</b><small>Bu cihazda saklanan notlar.</small></button>
+<button class="card" data-name="rastgele sayı" onclick="openTool('random')"><div class="ico">🎲</div><b>Sayı Üretici</b><small>Rastgele sayı oluştur.</small></button>
+<button class="card" data-name="renk paleti" onclick="openTool('palette')"><div class="ico">🖌️</div><b>Renk Paleti</b><small>Hazır renk kombinasyonları.</small></button>
+<button class="card" data-name="yazı sayacı" onclick="openTool('counter')"><div class="ico">🔢</div><b>Sayaç</b><small>Artır ve azalt.</small></button>
+<button class="card" data-name="birim dönüştürücü" onclick="openTool('convert')"><div class="ico">📐</div><b>Birim Dönüştürücü</b><small>Uzunluk ve ağırlık çevir.</small></button>
+<button class="card" data-name="metin kaydet" onclick="openTool('editor')"><div class="ico">📄</div><b>Metin Düzenleyici</b><small>Metin yaz ve dosya indir.</small></button>
+<button class="card" data-name="kısayollar" onclick="openTool('shortcuts')"><div class="ico">⌨️</div><b>Kısayollar</b><small>Pratik klavye kısayolları.</small></button>
+<button class="card" data-name="hava durumu" onclick="openTool('weather')"><div class="ico">🌤️</div><b>Hava Durumu</b><small>Şehir seçerek hava durumuna bak.</small></button>
+<button class="card" data-name="müzik" onclick="openTool('music')"><div class="ico">🎵</div><b>Müzik Merkezi</b><small>Müzik platformlarına git.</small></button>
+<button class="card" data-name="ayarlar" onclick="openTool('settings')"><div class="ico">⚙️</div><b>Görünüm Ayarları</b><small>Arayüz rengini değiştir.</small></button>
+</div>
+</div>
+<footer>LUNEXAFK © 2026 · DIGITAL UNIVERSE · V26</footer>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeTool()">
+<div class="modalbox">
+<div class="modalhead"><h2 id="modalTitle">ARAÇ</h2><button class="close" onclick="closeTool()">KAPAT ✕</button></div>
+<div class="toolarea" id="toolArea"></div>
+</div>
+</div>
 
 <script>
-function updateClock(){
+const $=id=>document.getElementById(id);
+const saved=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+function enterSite(){$("intro").style.display="none";$("app").style.display="block";}
+const canvas=$("rain"),ctx=canvas.getContext("2d");
+let drops=[];
+function resize(){
+canvas.width=innerWidth;canvas.height=innerHeight;
+drops=Array(Math.ceil(canvas.width/17)).fill(1);
+}
+addEventListener("resize",resize);resize();
+function rain(){
+ctx.fillStyle="rgba(0,0,0,.09)";ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#20ff83";ctx.font="14px monospace";
+drops.forEach((y,i)=>{
+ctx.fillText(String.fromCharCode(0x30A0+Math.random()*96),i*17,y*17);
+if(y*17>canvas.height&&Math.random()>.975)drops[i]=0;
+drops[i]++;
+});
+requestAnimationFrame(rain);
+}rain();
+
+const lines=["[OK] Loading interface modules...","[OK] Preparing digital workspace...","[OK] Visual system ready...","[OK] Welcome to LUNEXAFK."];
+let line=0;
+function typeLine(){
+if(line>=lines.length)return;
+const p=document.createElement("div");p.textContent=lines[line++];$("terminal").appendChild(p);
+setTimeout(typeLine,650);
+}typeLine();
+
+function tick(){
 const d=new Date();
-document.getElementById("clock").textContent=d.toLocaleTimeString("tr-TR");
-document.getElementById("date").textContent=d.toLocaleDateString("tr-TR",{dateStyle:"full"});
+$("clock").textContent=d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+$("date").textContent=d.toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit"});
 }
-updateClock();
-setInterval(updateClock,1000);
+tick();setInterval(tick,1000);
 
-function sendMessage(){
-const name=document.getElementById("visitorName").value.trim();
-const msg=document.getElementById("visitorMessage").value.trim();
-if(!name||!msg){
-alert("Adını ve mesajını doldur!");
-return;
+function filterTools(){
+const q=$("search").value.toLocaleLowerCase("tr");
+document.querySelectorAll(".card").forEach(c=>c.style.display=c.dataset.name.toLocaleLowerCase("tr").includes(q)?"block":"none");
 }
-const content="LUNEXAFK WEB MESAJI\nGönderen: "+name+"\nMesaj: "+msg;
-window.open("https://wa.me/2250173920870?text="+encodeURIComponent(content),"_blank");
-}
+let watch=null,watchStart=0,watchElapsed=0,timerId=null,counter=0;
 
-function login(){
-document.getElementById("loginStatus").textContent=
-"Bu sürümde gerçek admin girişi aktif değil.";
-}
+function openTool(type){
+$("modal").classList.add("show");
+const area=$("toolArea");area.innerHTML="";
+const add=(html)=>area.insertAdjacentHTML("beforeend",html);
+const title={
+notes:"📝 NOT DEFTERİ",tasks:"☑️ GÖREV LİSTESİ",calc:"🧮 HESAP MAKİNESİ",
+stopwatch:"⏱️ KRONOMETRE",timer:"⌛ GERİ SAYIM",color:"🎨 RENK SEÇİCİ",
+qr:"▦ QR OLUŞTURUCU",words:"🔤 KELİME SAYACI",case:"🔠 METİN DÖNÜŞTÜRÜCÜ",
+json:"{ } JSON BİÇİMLENDİRİCİ",code:"💻 KOD ALANI",idea:"💡 FİKİR ÜRETİCİ",
+calendar:"📅 TAKVİM",world:"🌍 DÜNYA SAATLERİ",links:"🔗 BAĞLANTI MERKEZİ",
+private:"🔒 ÖZEL NOT",random:"🎲 SAYI ÜRETİCİ",palette:"🖌️ RENK PALETİ",
+counter:"🔢 SAYAÇ",convert:"📐 BİRİM DÖNÜŞTÜRÜCÜ",editor:"📄 METİN DÜZENLEYİCİ",
+shortcuts:"⌨️ KISAYOLLAR",weather:"🌤️ HAVA DURUMU",music:"🎵 MÜZİK MERKEZİ",
+settings:"⚙️ GÖRÜNÜM AYARLARI"};
+$("modalTitle").textContent=title[type]||"ARAÇ";
 
-function logout(){
-document.getElementById("dashboard").classList.add("hidden");
+if(type==="notes"){
+add(`<textarea id="note" placeholder="Notlarını buraya yaz...">${escapeHTML(saved("lunex_note",""))}</textarea><button class="action" onclick="store('lunex_note',document.getElementById('note').value);alert('Not kaydedildi!')">Kaydet</button><p class="note">Not bu tarayıcının yerel hafızasında saklanır.</p>`);
 }
-
-const lines=[
-"CHECKING SYSTEM...",
-"INTERFACE READY...",
-"NETWORK DISPLAY ONLINE...",
-"LUNEXAFK SYSTEM ACTIVE..."
-];
-let i=0;
-setInterval(()=>{
-const t=document.getElementById("terminalText");
-t.innerHTML+="<br>"+lines[i];
-i=(i+1)%lines.length;
-const p=t.innerHTML.split("<br>");
-t.innerHTML=p.slice(-6).join("<br>");
-},2500);
-</script>
-</body>
-</html>
+if(type==="tasks"){
+add(`<input id="taskInput" placeholder="Yeni görev..."><button class="action" onclick="addTask()">Görev ekle</button><div id="taskList"></div>`);
+renderTasks();
+}
+if(type==="calc"){
+add(`<input id="calcInput" placeholder="Örnek: (12+5)*3"><button class="action" onclick="calculate()">Hesapla</button><div class="result" id="calcResult">Sonuç burada görünür.</div><p class="note">Temel matematik işlemleri desteklenir.</p>`);
+}
+if(type==="stopwatch"){
+add(`<div class="result" id="watchDisplay" style="font-size:35px;text-align:center">00:00.0</div><button class="action" onclick="startWatch()">Başlat</button><button class="action" onclick="stopWatch()">Durdur</button><button class="action" onclick="resetWatch()">Sıfırla</button>`);
+}
+if(type==="timer"){
+add(`<input id="timerSeconds" type="number" min="1" placeholder="Saniye"><div class="result" id="timerDisplay">Hazır</div><button class="action" onclick="startTimer()">Başlat</button><button class="action" onclick="clearInterval(timerId);$('timerDisplay').textContent='Durduruldu'">Durdur</button>`);
+}
+if(type==="color"){
+add(`<input id="colorInput" type="color" value="#ff173d" oninput="colorChanged()"><div class="result" id="colorResult">#ff173d</div><button class="action" onclick="copyText($('colorResult').textContent)">Kodu kopyala</button>`);
+}
+if(type==="qr"){
+add(`<input id="qrInput" placeholder="Metin veya bağlantı"><button class="action" onclick="makeQR()">QR oluştur</button><div id="qr"></div><p class="note">QR görseli için internet bağlantısı gerekir.</p>`);
+}
+if(type==="words"){
+add(`<textarea id="wordInput" placeholder="Metnini yaz..." oninput="countWords()"></textarea><div class="result" id="wordResult">0 kelime · 0 karakter</div>`);
+}
+if(type==="case"){
+add(`<textarea id="caseInput" placeholder="Metnini yaz..."></textarea><button class="action" onclick="transform('upper')">BÜYÜK HARF</button><button class="action" onclick="transform('lower')">küçük harf</button><button class="action" onclick="transform('title')">Baş Harfler</button>`);
+}
+if(type==="json"){
+add(`<textarea id="jsonInput" placeholder='{"name":"LUNEXAFK"}'></textarea><button class="action" onclick="formatJSON()">Biçimlendir</button><div id="jsonResult" class="result"></div>`);
+}
+if(type==="code"){
+add(`<textarea id="codeInput" style="min-height:240px;font-family:monospace" placeholder="// Kod taslağını buraya yaz..."></textarea><button class="action" onclick="downloadText('kod.txt',$('codeInput').value)">Dosya indir</button>`);
+}
+if(type==="idea"){
+add(`<div class="result" id="ideaResult">Yeni bir fikir için butona bas.</div><button class="action" onclick="newIdea()">Fikir üret</button>`);
+}
+if(type==="calendar"){
+add(`<div class="result" style="font-size:22px;text-align:center">${new Date().toLocaleDateString("tr-TR",{weekday:"long",year:"numeric",month:"long",day:"numeric"})}</div>`);
+}
+if(type==="world"){
+add(["İstanbul","Londra","New York","Tokyo","Dubai","Berlin"].map((city,i)=>`<div class="result">${city}: <b id="world${i}">--:--:--</b></div>`).join(""));
+const zones=["Europe/Istanbul","Europe/London","America/New_York","Asia/Tokyo","Asia/Dubai","Europe/Berlin"];
+const update=()=>zones.forEach((z,i)=>{const el=$("world"+i);if(el)el.textContent=new Intl.DateTimeFormat("tr-TR",{timeZone:z,hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(new Date())});
+update();window.worldInterval=setInterval(update,1000);
+}
+if(type==="links"){
+add(`<a class="action" href="https://www.instagram.com/redclass_1/" target="_blank" rel="noopener">Instagram</a><a class="action" href="https://www.tiktok.com/@lunexafk" target="_blank" rel="noopener">TikTok</a><a class="action" href="https://youtube.com/@lunexafk" target="_blank" rel="noopener">YouTube</a><a class="action" href="https://discord.gg/4zQMUtvz5" target="_blank" rel="noopener">Discord</a>`);
+}
+if(type==="private"){
+add(`<input id="privatePin" type="password" placeholder="Bu oturum için bir PIN belirle"><textarea id="privateText" placeholder="Notunu yaz..."></textarea><button class="action" onclick="store('lunex_private', $('privateText').value);alert('Bu cihazda kaydedildi. Bu alan gerçek şifreleme sağlamaz.')">Kaydet</button><p class="note">Bu özellik gerçek bir güvenli kasa değildir. Hassas bilgi saklama.</p>`);
+$("privateText").value=saved("lunex_private","");
+}
+if(type==="random"){
+add(`<input id="min" type="number" value="1" placeholder="En küçük"><input id="max" type="number" value="100" placeholder="En büyük"><button class="action" onclick="randomNumber()">Sayı üret</button><div id="randomResult" class="result">Sonuç</div>`);
+}
+if(type==="palette"){
+add(`<div style="display:flex;gap:8px;flex-wrap:wrap">${["#ff173d","#ff7b00","#ffdb00","#25d366","#168cff","#a855f7","#ffffff","#777777"].map(c=>`<button onclick="copyText('${c}')" style="width:55px;height:55px;background:${c};border:1px solid #555;border-radius:10px"></button>`).join("")}</div><p class="note">Renge basarak HEX kodunu kopyalayabilirsin.</p>`);
+}
+if(type==="counter"){
+counter=0;add(`<div id="counterDisplay" class="result" style="font-size:40px;text-align:center">0</div><button class="action" onclick="counter++;$('counterDisplay').textContent=counter">+ Artır</button><button class="action" onclick="counter--; $('counterDisplay').textContent=counter">− Azalt</button><button class="action" onclick="counter=0;$('counterDisplay').textContent=0">Sıfırla</button>`);
+}
+if(type==="convert"){
+add(`<input id="convertInput" type="number" placeholder="Değer"><select id="convertType"><option value="km">Kilometre → Mil</option><option value="mi">Mil → Kilometre</option><option value="kg">Kilogram → Pound</option><option value="lb">Pound → Kilogram</option><option value="cm">Santimetre → İnç</option><option value="in">İnç → Santimetre</option></select><button class="action" onclick="convertUnit()">Dönüştür</button><div class="result" id="convertResult"></div>`);
+}
+if(type==="editor"){
+add(`<textarea id="editorT
