@@ -3,198 +3,259 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LUNEXAFK | V7 ULTRA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUNEXAFK V8 ULTRA</title>
 <style>
+:root{--a:#00eaff;--bg:#050912;--panel:#0b1725}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--cyan:#00eaff;--bg:#050912}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:#eafaff;font-family:Arial,sans-serif;overflow-x:hidden}
+body.red{--a:#ff3030}
+body.purple{--a:#b65cff}
 #particles{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
-header{position:sticky;top:0;z-index:5;background:#050912ed;backdrop-filter:blur(14px);border-bottom:1px solid #12394a;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px}
-.logo{font-size:23px;font-weight:900;letter-spacing:3px;color:var(--cyan)}
-nav{display:flex;gap:17px;flex-wrap:wrap}
-nav a{color:#a8c5d2;text-decoration:none;font-size:13px}
-nav a:hover{color:var(--cyan)}
-main{max-width:1000px;margin:auto;padding:45px 20px}
-.hero{text-align:center;padding:50px 10px 35px}
-.avatar{width:115px;height:115px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;font-size:38px;font-weight:900;color:var(--cyan);border:2px solid var(--cyan);background:linear-gradient(145deg,#12334a,#07111d);box-shadow:0 0 35px #00d9ff55}
-h1{font-size:clamp(38px,9vw,68px);letter-spacing:5px}
-h1 span{color:var(--cyan)}
-.subtitle{margin-top:13px;color:#91adbd;letter-spacing:3px;font-size:12px}
-.status{color:#57ffad;margin-top:19px;font-size:13px}
-.dot{display:inline-block;width:8px;height:8px;background:#57ffad;border-radius:50%;margin-right:7px}
-.clock{margin:28px auto 0;padding:17px;width:min(100%,310px);border:1px solid #16475b;border-radius:14px;background:#0a1725}
-#time{font-size:32px;color:var(--cyan);font-weight:bold;letter-spacing:3px}
-#date{margin-top:7px;color:#8caab9;font-size:13px}
-.terminal{margin:30px auto 0;padding:17px;text-align:left;width:min(100%,600px);border:1px solid #16475b;background:#030a10;border-radius:12px;color:#5affaa;font:13px monospace;line-height:1.8;min-height:75px}
-.section-title{text-align:center;margin:55px 0 23px;color:var(--cyan);letter-spacing:4px;font-size:21px}
-.profile{padding:28px;text-align:center;border:1px solid #176079;border-radius:18px;background:linear-gradient(145deg,#10283a,#08111e);box-shadow:0 10px 35px #0008;transition:transform .15s}
-.profile h2{color:var(--cyan);letter-spacing:3px;margin-bottom:10px}
-.profile p{color:#9bb8c6;line-height:1.7}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
-.card{display:block;text-align:center;text-decoration:none;color:white;padding:23px 12px;border:1px solid #17465b;border-radius:13px;background:#0b1724;transition:.2s}
-.card:hover{transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 0 22px #00dfff33}
-.card strong{display:block;margin-bottom:9px;font-size:16px}
-.card small{color:#83a9b8}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.stat{padding:23px;text-align:center;border:1px solid #17465b;background:#0b1724;border-radius:13px}
-.stat b{display:block;font-size:27px;color:var(--cyan);margin-bottom:8px}
-.stat span{color:#8caab9;font-size:12px}
-.music{padding:24px;border:1px solid #17465b;background:#0b1724;border-radius:14px;text-align:center}
-.music p{color:#91adbd;font-size:13px;line-height:1.7;margin:10px 0 15px}
-.music input{width:100%;padding:13px;background:#06101b;color:white;border:1px solid #24546a;border-radius:9px;margin:8px 0}
-button{padding:12px 18px;border:1px solid var(--cyan);border-radius:9px;color:var(--cyan);background:#09202c;cursor:pointer;font-weight:bold}
-button:hover{background:#10394a}
-audio{width:100%;margin-top:15px}
-.about{padding:25px;border:1px solid #17465b;border-radius:13px;background:#0b1724;text-align:center;color:#9bbac7;line-height:1.8}
-footer{text-align:center;padding:35px 15px;color:#557887;font-size:12px}
-footer span{color:var(--cyan)}
-@media(max-width:600px){header{flex-direction:column}nav{justify-content:center;gap:13px}main{padding:30px 15px}.hero{padding-top:35px}}
+#loader{position:fixed;inset:0;background:#050912;z-index:20;display:grid;place-items:center;text-align:center;transition:opacity .7s}
+#loader h1{font-size:38px;color:var(--a);letter-spacing:5px}
+#loader p{color:#91adbd;margin-top:15px}
+header{position:sticky;top:0;z-index:5;background:#050912ed;backdrop-filter:blur(12px);border-bottom:1px solid #17465b;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-size:22px;font-weight:900;letter-spacing:3px;color:var(--a)}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+nav a{color:#b8d4df;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--a)}
+main{max-width:1000px;margin:auto;padding:35px 18px}
+.hero{text-align:center;padding:40px 10px}
+.avatar{width:110px;height:110px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;font-size:38px;font-weight:bold;color:var(--a);border:2px solid var(--a);background:linear-gradient(145deg,#12334a,#07111d);box-shadow:0 0 35px #00d9ff55}
+h1{font-size:clamp(38px,9vw,65px);letter-spacing:5px}
+h1 span{color:var(--a)}
+.sub{margin-top:13px;color:#91adbd;letter-spacing:3px;font-size:12px}
+.status{margin-top:18px;color:#57ffad;font-size:13px}
+.clock{margin:25px auto;padding:17px;width:min(100%,310px);border:1px solid #16475b;border-radius:13px;background:var(--panel)}
+#time{font-size:30px;color:var(--a);font-weight:bold}
+#date{color:#8caab9;margin-top:7px;font-size:13px}
+.terminal{margin:20px auto;padding:16px;width:min(100%,600px);text-align:left;border:1px solid #16475b;background:#030a10;border-radius:12px;color:#5affaa;font:13px monospace;line-height:1.8}
+h2.section{text-align:center;margin:48px 0 22px;color:var(--a);letter-spacing:3px;font-size:21px}
+.card{padding:23px;border:1px solid #17465b;border-radius:14px;background:var(--panel);text-align:center}
+.socials,.stats,.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px}
+.social{display:block;text-align:center;text-decoration:none;color:white;padding:22px 10px;border:1px solid #17465b;border-radius:13px;background:var(--panel);transition:.2s}
+.social:hover{transform:translateY(-4px);border-color:var(--a);box-shadow:0 0 20px #00dfff33}
+.social b{display:block;margin-bottom:8px}
+.social small{color:#83a9b8}
+.stat{padding:20px;text-align:center;background:var(--panel);border:1px solid #17465b;border-radius:12px}
+.stat b{display:block;color:var(--a);font-size:25px;margin-bottom:7px}
+.stat small{color:#91adbd}
+button,.upload{padding:12px 16px;border:1px solid var(--a);border-radius:9px;color:var(--a);background:#09202c;cursor:pointer;font-weight:bold}
+button:hover,.upload:hover{background:#10394a}
+.themes button{width:100%}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:18px}
+.gallery img{width:100%;height:160px;object-fit:cover;border-radius:12px;border:1px solid #17465b}
+input,textarea{width:100%;padding:13px;margin:8px 0;background:#06101b;color:white;border:1px solid #24546a;border-radius:9px;font:14px Arial}
+textarea{min-height:100px;resize:vertical}
+.note{font-size:12px;color:#8caab9;line-height:1.6;margin:12px 0}
+#messageResult{color:#5affaa;margin-top:12px;overflow-wrap:anywhere}
+footer{text-align:center;padding:30px;color:#557887;font-size:12px}
+footer span{color:var(--a)}
+@media(max-width:600px){header{flex-direction:column}nav{justify-content:center}main{padding:25px 14px}}
 </style>
 </head>
 <body>
+
+<div id="loader">
+ <div>
+  <h1>LUNEXAFK</h1>
+  <p>V8 ULTRA başlatılıyor...</p>
+ </div>
+</div>
+
 <canvas id="particles"></canvas>
+
 <header>
-<div class="logo">LUNEXAFK</div>
-<nav>
-<a href="#home">Ana Sayfa</a>
-<a href="#social">Sosyal</a>
-<a href="#music">Müzik</a>
-<a href="#about">Hakkımda</a>
-</nav>
+ <div class="logo">LUNEXAFK</div>
+ <nav>
+  <a href="#home">Ana Sayfa</a>
+  <a href="#social">Sosyal</a>
+  <a href="#gallery">Galeri</a>
+  <a href="#message">Mesaj</a>
+  <a href="#about">Hakkımda</a>
+ </nav>
 </header>
+
 <main>
 <section class="hero" id="home">
-<div class="avatar">LX</div>
-<h1>LUNEX<span>AFK</span></h1>
-<p class="subtitle">WELCOME TO MY DIGITAL WORLD</p>
-<p class="status"><span class="dot"></span>ONLINE</p>
-<div class="clock">
-<div id="time">00:00:00</div>
-<div id="date">Tarih yükleniyor...</div>
-</div>
-<div class="terminal">
-<div>&gt; SYSTEM: LUNEXAFK V7</div>
-<div id="typing">&gt; Sistem başlatılıyor...</div>
-</div>
+ <div class="avatar">LX</div>
+ <h1>LUNEX<span>AFK</span></h1>
+ <p class="sub">WELCOME TO MY DIGITAL WORLD</p>
+ <p class="status">● ONLINE</p>
+ <div class="clock">
+  <div id="time">00:00:00</div>
+  <div id="date">Tarih yükleniyor...</div>
+ </div>
+ <div class="terminal">
+  <div>&gt; SYSTEM: LUNEXAFK V8</div>
+  <div id="typing">&gt; Sistem hazırlanıyor...</div>
+ </div>
 </section>
 
-<h2 class="section-title">PROFİL KARTI</h2>
-<section class="profile" id="profile">
-<h2>✦ LUNEXAFK ✦</h2>
-<p>Dijital dünyama hoş geldin.<br>Sosyal hesaplarım ve içeriklerim burada.</p>
+<h2 class="section" id="social">SOSYAL MEDYA</h2>
+<section class="socials">
+ <a class="social" href="https://www.instagram.com/redclass_1?dmpr=dzU2aHN2d3l5NWty" target="_blank" rel="noopener"><b>Instagram</b><small>Profilimi ziyaret et</small></a>
+ <a class="social" href="https://www.tiktok.com/@lunexafk" target="_blank" rel="noopener"><b>TikTok</b><small>Videolarımı keşfet</small></a>
+ <a class="social" href="https://discord.gg/4zQMUtvz5" target="_blank" rel="noopener"><b>Discord</b><small>Sunucuma katıl</small></a>
+ <a class="social" href="https://open.spotify.com/user/31cx3tjfhtliag56wyldqmlzmapa?si=sMS3PvKbRVuIPBW1Bg8WNw&utm_source=copy-link&sci=spotify%3Acard-config%3A6EKOdrV30tc6RQCAyxqlyQ" target="_blank" rel="noopener"><b>Spotify</b><small>Müziklerim</small></a>
+ <a class="social" href="https://youtube.com/@lunexafk?si=NTzzMUt8sdh9Ti3N" target="_blank" rel="noopener"><b>YouTube</b><small>Kanalım</small></a>
 </section>
 
-<h2 class="section-title" id="social">SOSYAL MEDYA</h2>
-<section class="cards">
-<a class="card" href="https://www.instagram.com/redclass_1?dmpr=dzU2aHN2d3l5NWty" target="_blank" rel="noopener"><strong>Instagram</strong><small>Profilimi ziyaret et</small></a>
-<a class="card" href="https://www.tiktok.com/@lunexafk" target="_blank" rel="noopener"><strong>TikTok</strong><small>Videolarımı keşfet</small></a>
-<a class="card" href="https://discord.gg/4zQMUtvz5" target="_blank" rel="noopener"><strong>Discord</strong><small>Sunucuma katıl</small></a>
-<a class="card" href="https://open.spotify.com/user/31cx3tjfhtliag56wyldqmlzmapa?si=sMS3PvKbRVuIPBW1Bg8WNw&utm_source=copy-link&sci=spotify%3Acard-config%3A6EKOdrV30tc6RQCAyxqlyQ" target="_blank" rel="noopener"><strong>Spotify</strong><small>Müziklerim</small></a>
-<a class="card" href="https://youtube.com/@lunexafk?si=NTzzMUt8sdh9Ti3N" target="_blank" rel="noopener"><strong>YouTube</strong><small>Kanalımı ziyaret et</small></a>
-</section>
-
-<h2 class="section-title">İSTATİSTİKLER</h2>
+<h2 class="section">SİSTEM BİLGİLERİ</h2>
 <section class="stats">
-<div class="stat"><b>V7</b><span>Web sitesi sürümü</span></div>
-<div class="stat"><b id="visits">1</b><span>Bu cihazdaki ziyaret</span></div>
+ <div class="stat"><b>V8</b><small>Site sürümü</small></div>
+ <div class="stat"><b id="visits">1</b><small>Bu cihazdaki ziyaret</small></div>
+ <div class="stat"><b>ONLINE</b><small>Site durumu</small></div>
 </section>
 
-<h2 class="section-title" id="music">MÜZİK ALANI</h2>
-<section class="music">
-<h3>♫ LUNEXAFK MUSIC</h3>
-<p>Doğrudan erişilebilen bir MP3 veya ses dosyası bağlantısı ekle.</p>
-<input id="musicUrl" type="url" placeholder="Ses dosyası bağlantısı">
-<button onclick="loadMusic()">Müziği yükle</button>
-<audio id="player" controls preload="none"></audio>
+<h2 class="section" id="gallery">FOTOĞRAF GALERİSİ</h2>
+<section class="card">
+ <p class="note">Fotoğraf seçerek bu tarayıcıda geçici olarak görüntüleyebilirsin.</p>
+ <input type="file" id="photoInput" accept="image/*" multiple>
+ <div class="gallery" id="galleryItems"></div>
 </section>
 
-<h2 class="section-title" id="about">HAKKIMDA</h2>
-<section class="about">
-Ben LUNEXAFK. Dijital dünyama hoş geldin.
-<br>Bağlantılarım, profilim ve müzik alanım burada.
-<br><span style="color:#00eaff">NO RISK NO STORY</span>
+<h2 class="section" id="message">MESAJ ALANI</h2>
+<section class="card">
+ <p class="note">Ziyaretçiler burada mesaj yazabilir. Bu örnek mesajı yalnızca ekranda gösterir, sana göndermez.</p>
+ <input id="sender" maxlength="40" placeholder="Adın veya takma adın">
+ <textarea id="messageText" maxlength="500" placeholder="Mesajını yaz..."></textarea>
+ <button onclick="showMessage()">Mesajı göster</button>
+ <div id="messageResult"></div>
+</section>
+
+<h2 class="section">TEMA SEÇİMİ</h2>
+<section class="themes">
+ <button onclick="setTheme('blue')">Mavi Neon</button>
+ <button onclick="setTheme('red')">Kırmızı Neon</button>
+ <button onclick="setTheme('purple')">Mor Neon</button>
+</section>
+
+<h2 class="section" id="about">HAKKIMDA</h2>
+<section class="card">
+ <h3 style="color:var(--a);margin-bottom:12px">✦ LUNEXAFK ✦</h3>
+ <p style="color:#9bbac7;line-height:1.8">
+ Dijital dünyama hoş geldin.<br>
+ Sosyal hesaplarım ve içeriklerim burada.<br>
+ <strong style="color:var(--a)">NO RISK NO STORY</strong>
+ </p>
 </section>
 </main>
-<footer>© 2026 <span>LUNEXAFK</span> · V7 ULTRA DIGITAL WORLD</footer>
+
+<footer>© 2026 <span>LUNEXAFK</span> · V8 ULTRA DIGITAL WORLD</footer>
 
 <script>
+// AÇILIŞ EKRANI
+window.addEventListener("load",()=>{
+ setTimeout(()=>{
+  const loader=document.getElementById("loader");
+  loader.style.opacity="0";
+  setTimeout(()=>loader.remove(),750);
+ },1000);
+});
+
+// CANLI SAAT
 function updateClock(){
-const now=new Date();
-document.getElementById("time").textContent=now.toLocaleTimeString("tr-TR");
-document.getElementById("date").textContent=now.toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+ const now=new Date();
+ document.getElementById("time").textContent=now.toLocaleTimeString("tr-TR");
+ document.getElementById("date").textContent=now.toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
 }
 updateClock();
 setInterval(updateClock,1000);
 
+// TERMINAL YAZISI
 const messages=[
-"> LUNEXAFK sistemi aktif.",
-"> Dijital dünyaya hoş geldin.",
-"> V7 ULTRA hazır.",
-"> Bağlantılar kontrol edildi."
+ "> LUNEXAFK V8 aktif.",
+ "> Dijital dünyaya hoş geldin.",
+ "> Sistem hazır.",
+ "> Bağlantılar kontrol edildi."
 ];
 let msg=0,char=0;
 function typeText(){
-const el=document.getElementById("typing");
-const current=messages[msg];
-el.textContent=current.slice(0,char++);
-if(char<=current.length)setTimeout(typeText,65);
-else setTimeout(()=>{msg=(msg+1)%messages.length;char=0;typeText()},1800);
+ const el=document.getElementById("typing");
+ el.textContent=messages[msg].slice(0,char++);
+ if(char<=messages[msg].length)setTimeout(typeText,65);
+ else setTimeout(()=>{msg=(msg+1)%messages.length;char=0;typeText()},1700);
 }
 typeText();
 
+// BU CİHAZDAKİ ZİYARET SAYACI
 try{
-let count=Number(localStorage.getItem("lunexafk_visits")||0)+1;
-localStorage.setItem("lunexafk_visits",count);
-document.getElementById("visits").textContent=count;
+ let count=Number(localStorage.getItem("lunexafk_visits")||0)+1;
+ localStorage.setItem("lunexafk_visits",count);
+ document.getElementById("visits").textContent=count;
 }catch(e){}
 
-function loadMusic(){
-const url=document.getElementById("musicUrl").value.trim();
-if(!url){alert("Önce ses dosyası bağlantısı ekle.");return}
+// TEMA SEÇİMİ
+function setTheme(theme){
+ document.body.classList.remove("red","purple");
+ if(theme==="red")document.body.classList.add("red");
+ if(theme==="purple")document.body.classList.add("purple");
+ try{localStorage.setItem("lunexafk_theme",theme)}catch(e){}
+}
 try{
-const parsed=new URL(url);
-if(!["https:","http:"].includes(parsed.protocol)){alert("Geçerli bağlantı gir.");return}
-const player=document.getElementById("player");
-player.src=parsed.href;
-player.load();
-player.play().catch(()=>alert("Doğrudan ses dosyası bağlantısı kullan."));
-}catch(e){alert("Bağlantıyı kontrol et.")}
+ const saved=localStorage.getItem("lunexafk_theme");
+ if(saved)setTheme(saved);
+}catch(e){}
+
+// FOTOĞRAF GALERİSİ
+document.getElementById("photoInput").addEventListener("change",function(){
+ const area=document.getElementById("galleryItems");
+ area.innerHTML="";
+ Array.from(this.files).slice(0,12).forEach(file=>{
+  if(!file.type.startsWith("image/"))return;
+  const img=document.createElement("img");
+  img.alt="Galeri fotoğrafı";
+  img.src=URL.createObjectURL(file);
+  area.appendChild(img);
+ });
+});
+
+// ÖRNEK MESAJ GÖSTERİMİ
+function showMessage(){
+ const name=document.getElementById("sender").value.trim();
+ const message=document.getElementById("messageText").value.trim();
+ const result=document.getElementById("messageResult");
+ if(!name||!message){
+  result.textContent="İsim ve mesaj alanlarını doldur.";
+  return;
+ }
+ result.textContent="Mesaj önizlemesi — "+name+": "+message;
 }
 
+// NEON PARÇACIKLAR
 const canvas=document.getElementById("particles");
 const ctx=canvas.getContext("2d");
 let particles=[];
 function resize(){
-canvas.width=innerWidth;canvas.height=innerHeight;
-particles=Array.from({length:55},()=>({
-x:Math.random()*canvas.width,y:Math.random()*canvas.height,
-vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*2+1
-}));
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+ particles=Array.from({length:45},()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  vx:(Math.random()-.5)*.4,
+  vy:(Math.random()-.5)*.4,
+  r:Math.random()*2+1
+ }));
 }
 function animate(){
-ctx.clearRect(0,0,canvas.width,canvas.height);
-for(const p of particles){
-p.x+=p.vx;p.y+=p.vy;
-if(p.x<0||p.x>canvas.width)p.vx*=-1;
-if(p.y<0||p.y>canvas.height)p.vy*=-1;
-ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-ctx.fillStyle="#00dfff";ctx.fill();
-}
-requestAnimationFrame(animate);
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ for(const p of particles){
+  p.x+=p.vx;p.y+=p.vy;
+  if(p.x<0||p.x>canvas.width)p.vx*=-1;
+  if(p.y<0||p.y>canvas.height)p.vy*=-1;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--a").trim()||"#00eaff";
+  ctx.fill();
+ }
+ requestAnimationFrame(animate);
 }
 addEventListener("resize",resize);
-resize();animate();
-
-const card=document.getElementById("profile");
-card.addEventListener("pointermove",e=>{
-const r=card.getBoundingClientRect();
-const x=(e.clientX-r.left)/r.width-.5;
-const y=(e.clientY-r.top)/r.height-.5;
-card.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`;
-});
-card.addEventListener("pointerleave",()=>card.style.transform="");
+resize();
+animate();
 </script>
 </body>
 </html>
