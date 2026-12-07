@@ -1,3 +1,235 @@
 
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>LUNEXAFK V15 ULTIMATE</title>
+
+<!-- GERÇEK ZİYARETÇİ TAKİBİ -->
 <script data-goatcounter="https://lunex.goatcounter.com/count"
-        async src="https://gc.zgo.at/count.js"></script>
+async src="https://gc.zgo.at/count.js"></script>
+
+<style>
+:root{--red:#ff1744;--blue:#00e5ff;--bg:#080808}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:white;font-family:Arial,sans-serif;overflow-x:hidden}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+main{max-width:1000px;margin:auto;padding:20px}
+header{text-align:center;padding:50px 10px}
+.logo{font-size:clamp(40px,10vw,75px);font-weight:900;letter-spacing:4px;text-shadow:0 0 15px var(--red),0 0 35px var(--red)}
+header p{color:var(--blue);letter-spacing:4px;margin-top:12px;font-size:12px}
+.durum{display:inline-block;border:1px solid var(--red);padding:9px 18px;border-radius:30px;margin-top:20px;color:#ff6680;font-size:12px}
+.menu{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
+.menu a{color:var(--blue);text-decoration:none;border:1px solid #ffffff30;padding:10px 13px;border-radius:9px;font-size:12px}
+.menu a:hover{background:var(--red);color:white}
+.kart{background:#111119ed;border:1px solid #ff174455;border-radius:18px;padding:23px;margin:17px 0;box-shadow:0 0 22px #ff174411;backdrop-filter:blur(10px)}
+h2{color:var(--blue);font-size:17px;margin-bottom:17px;letter-spacing:1px}
+.profil{text-align:center}
+.avatar{width:105px;height:105px;border:3px solid var(--red);border-radius:50%;display:grid;place-items:center;font-size:37px;font-weight:bold;margin:0 auto 17px;box-shadow:0 0 30px #ff1744}
+.profil h1{letter-spacing:4px}
+.profil p{color:#aaa;margin-top:10px}
+.saat{text-align:center;font-size:35px;color:var(--blue);text-shadow:0 0 15px var(--blue)}
+.tarih{text-align:center;color:#aaa;margin-top:8px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.kutu{display:block;text-decoration:none;color:white;background:#ffffff08;border:1px solid #ffffff20;padding:18px;border-radius:12px;transition:.25s}
+.kutu:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 0 18px #ff174433}
+.kutu b{display:block;color:var(--blue);margin-bottom:7px}
+.kutu small{color:#aaa}
+.terminal{background:#020604;border:1px solid #00ff9144;padding:18px;border-radius:12px;color:#00ff91;font-family:monospace;line-height:2;min-height:120px;overflow-wrap:anywhere}
+button{background:#111;color:var(--blue);border:1px solid var(--blue);padding:12px 16px;border-radius:9px;margin:5px;cursor:pointer}
+button:hover{background:var(--blue);color:#000}
+input{width:100%;background:#080808;color:white;border:1px solid #444;padding:13px;border-radius:9px;margin:10px 0}
+audio{width:100%;margin-top:12px}
+.galeri{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.galeri img{width:100%;height:150px;object-fit:cover;border-radius:10px}
+#onizleme{color:var(--blue);overflow-wrap:anywhere;margin-top:10px}
+footer{text-align:center;color:#888;padding:35px;font-size:12px}
+footer b{color:var(--red)}
+.ayrac{height:1px;background:linear-gradient(90deg,transparent,var(--red),var(--blue),transparent);margin:20px 0}
+#gizli{display:none}
+@media(max-width:500px){.grid{grid-template-columns:1fr}.kart{padding:18px}.logo{letter-spacing:2px}}
+</style>
+</head>
+
+<body>
+<canvas id="particles"></canvas>
+<main>
+
+<header>
+<div class="logo">LUNEXAFK</div>
+<p>DİJİTAL DÜNYAMA HOŞ GELDİN</p>
+<div class="durum">● SİSTEM AKTİF</div>
+</header>
+
+<nav class="menu">
+<a href="#profil">PROFİL</a>
+<a href="#sosyal">SOSYAL</a>
+<a href="#terminal">TERMİNAL</a>
+<a href="#istatistik">İSTATİSTİK</a>
+<a href="#medya">MEDYA</a>
+</nav>
+
+<section class="kart profil" id="profil">
+<div class="avatar">LX</div>
+<h1>LUNEXAFK</h1>
+<p>Kişisel dijital dünyama hoş geldin.</p>
+</section>
+
+<section class="kart">
+<h2>◈ CANLI SAAT VE TARİH</h2>
+<div class="saat" id="saat">00:00:00</div>
+<div class="tarih" id="tarih"></div>
+</section>
+
+<section class="kart" id="sosyal">
+<h2>◈ SOSYAL MEDYA</h2>
+<div class="grid">
+<a class="kutu" target="_blank" rel="noopener" href="https://www.instagram.com/redclass_1?dmpr=dzU2aHN2d3l5NWty"><b>INSTAGRAM</b><small>Profilimi ziyaret et ↗</small></a>
+<a class="kutu" target="_blank" rel="noopener" href="https://www.tiktok.com/@lunexafk"><b>TIKTOK</b><small>TikTok hesabım ↗</small></a>
+<a class="kutu" target="_blank" rel="noopener" href="https://discord.gg/4zQMUtvz5"><b>DISCORD</b><small>Sunucuma katıl ↗</small></a>
+<a class="kutu" target="_blank" rel="noopener" href="https://youtube.com/@lunexafk?si=NTzzMUt8sdh9Ti3N"><b>YOUTUBE</b><small>Kanalımı ziyaret et ↗</small></a>
+<a class="kutu" target="_blank" rel="noopener" href="https://open.spotify.com/user/31cx3tjfhtliag56wyldqmlzmapa?si=sMS3PvKbRVuIPBW1Bg8WNw&utm_source=copy-link&sci=spotify%3Acard-config%3A6EKOdrV30tc6RQCAyxqlyQ"><b>SPOTIFY</b><small>Spotify profilim ↗</small></a>
+</div>
+</section>
+
+<section class="kart" id="terminal">
+<h2>◈ ANİMASYONLU TERMİNAL</h2>
+<div class="terminal">
+<div>lunexafk@site:~$ <span id="yazi"></span>_</div>
+<div style="color:#aaa">LUNEXAFK sistemi hazır.</div>
+<div style="color:#00e5ff">Her şey yolunda.</div>
+</div>
+</section>
+
+<section class="kart" id="istatistik">
+<h2>◈ GERÇEK ZİYARETÇİ İSTATİSTİKLERİ</h2>
+<p style="color:#aaa;font-size:13px;margin-bottom:15px">Ziyaret verileri GoatCounter tarafından kaydedilir.</p>
+<div style="font-size:27px;color:var(--blue)">ZİYARETÇİ PANELİ</div>
+<a href="https://lunex.goatcounter.com/" target="_blank" rel="noopener" style="display:inline-block;color:var(--blue);margin-top:15px">İstatistikleri aç ↗</a>
+</section>
+
+<section class="kart" id="medya">
+<h2>◈ MÜZİK MERKEZİ</h2>
+<p style="color:#aaa;font-size:13px">Bir MP3 bağlantısı ekle.</p>
+<input id="muzikUrl" placeholder="MP3 bağlantısını buraya yapıştır">
+<button onclick="muzikCal()">▶ ÇAL</button>
+<button onclick="document.getElementById('muzik').pause()">DURAKLAT</button>
+<audio id="muzik" controls></audio>
+</section>
+
+<section class="kart">
+<h2>◈ FOTOĞRAF GALERİSİ</h2>
+<p style="color:#aaa;font-size:13px">Fotoğraf seç. Önizleme yalnızca bu tarayıcıda görünür.</p>
+<input type="file" id="foto" accept="image/*" multiple>
+<div class="galeri" id="galeri"></div>
+</section>
+
+<section class="kart">
+<h2>◈ TEMA MERKEZİ</h2>
+<button onclick="tema('#ff1744','#00e5ff')">KIRMIZI / MAVİ</button>
+<button onclick="tema('#ff1744','#ff66cc')">KIRMIZI / PEMBE</button>
+<button onclick="tema('#a855f7','#00e5ff')">MOR / MAVİ</button>
+<button onclick="tema('#00d084','#00e5ff')">YEŞİL / MAVİ</button>
+</section>
+
+<section class="kart">
+<h2>◈ MESAJ ÖNİZLEMESİ</h2>
+<input id="mesaj" placeholder="Mesajını yaz...">
+<button onclick="mesajGoster()">ÖNİZLE</button>
+<p id="onizleme"></p>
+</section>
+
+<section class="kart">
+<h2>◈ GİZLİ BÖLÜM</h2>
+<p style="color:#aaa;font-size:13px">Özel bölümü açmak için kodu gir.</p>
+<input id="sifre" type="password" placeholder="Gizli kod">
+<button onclick="gizliAc()">AÇ</button>
+<div id="gizli">
+<div class="ayrac"></div>
+<h2>LUNEXAFK ÖZEL ALANI</h2>
+<p style="color:var(--blue)">Özel bölüme hoş geldin!</p>
+</div>
+</section>
+
+<div class="ayrac"></div>
+<footer>
+<b>LUNEXAFK</b><br><br>
+V15 ULTIMATE • 2026<br>
+Tüm hakları saklıdır.
+</footer>
+
+</main>
+
+<script>
+function saatGuncelle(){
+let d=new Date();
+document.getElementById("saat").textContent=d.toLocaleTimeString("tr-TR");
+document.getElementById("tarih").textContent=d.toLocaleDateString("tr-TR",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+}
+saatGuncelle();setInterval(saatGuncelle,1000);
+
+let sozler=["LUNEXAFK başlatılıyor...","Sistem kontrol ediliyor...","Dijital dünya hazırlanıyor...","Hoş geldin!"];
+let a=0,b=0;
+function terminalYaz(){
+let el=document.getElementById("yazi");
+el.textContent=sozler[a].slice(0,b++);
+if(b<=sozler[a].length)setTimeout(terminalYaz,65);
+else setTimeout(()=>{a=(a+1)%sozler.length;b=0;terminalYaz()},1400);
+}
+terminalYaz();
+
+function tema(r,m){
+document.documentElement.style.setProperty("--red",r);
+document.documentElement.style.setProperty("--blue",m);
+}
+function muzikCal(){
+let u=document.getElementById("muzikUrl").value.trim();
+if(!u){alert("Önce bir müzik bağlantısı ekle.");return}
+let m=document.getElementById("muzik");
+m.src=u;m.play().catch(()=>alert("Müzik bağlantısı açılamadı."));
+}
+function mesajGoster(){
+document.getElementById("onizleme").textContent=document.getElementById("mesaj").value;
+}
+function gizliAc(){
+if(document.getElementById("sifre").value==="LUNEX15"){
+document.getElementById("gizli").style.display="block";
+}else{alert("Kod yanlış!")}
+}
+document.getElementById("foto").addEventListener("change",function(){
+let g=document.getElementById("galeri");
+g.innerHTML="";
+Array.from(this.files).slice(0,8).forEach(f=>{
+let url=URL.createObjectURL(f);
+let img=document.createElement("img");
+img.src=url;img.alt="Seçilen fotoğraf";
+g.appendChild(img);
+});
+});
+
+const c=document.getElementById("particles"),ctx=c.getContext("2d");
+let noktalar=[];
+function boyut(){
+c.width=innerWidth;c.height=innerHeight;
+noktalar=Array.from({length:55},()=>({
+x:Math.random()*c.width,y:Math.random()*c.height,
+vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5
+}));
+}
+function ciz(){
+ctx.clearRect(0,0,c.width,c.height);
+noktalar.forEach(p=>{
+p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>c.width)p.vx*=-1;
+if(p.y<0||p.y>c.height)p.vy*=-1;
+ctx.fillStyle="#00e5ff";
+ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,Math.PI*2);ctx.fill();
+});
+requestAnimationFrame(ciz);
+}
+addEventListener("resize",boyut);boyut();ciz();
+</script>
+</body>
+</html>
